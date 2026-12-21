@@ -1,59 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Master Robot Brain v0.1</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Master Robot Brain</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; padding: 16px; }
-    .card { max-width: 720px; margin: auto; background: #1e293b; padding: 16px; border-radius: 12px; }
-    textarea, input, button { width: 100%; margin-top: 8px; padding: 10px; border-radius: 8px; border: 1px solid #334155; box-sizing: border-box; }
-    textarea, input { background: #0f172a; color: #f8fafc; }
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 16px; }
+    .card { max-width: 720px; margin: 0 auto; background: #1e293b; padding: 16px; border-radius: 12px; }
+    input, button { width: 100%; margin-top: 8px; padding: 10px; border-radius: 8px; border: 1px solid #334155; box-sizing: border-box; }
+    input { background: #0f172a; color: #f8fafc; }
     button { background: #22c55e; color: #052e16; font-weight: bold; cursor: pointer; }
-    pre { background: #020617; padding: 12px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; font-size: 13px; }
+    pre, .inbox-card { background: #020617; padding: 12px; border-radius: 8px; overflow-x: auto; border: 1px solid #1e293b; margin-top: 8px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #0f766e; color: #ccfbf1; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>Master Robot Brain (v0.1)</h2>
-    <p>Roman Urdu command dein (e.g. "Forex setup check karo", "USA products dhoondo", "Night worker"):</p>
-    <input id="cmd" placeholder="Command likhein..." />
+    <h2>Master Robot Brain v0.2</h2>
+
+    <h3>Commands Inbox (Repo Queue)</h3>
+    <div id="inbox">Loading commands_inbox.json...</div>
+
+    <h3>Local Command Router</h3>
+    <input id="cmd" placeholder="Command likhein (e.g. Forex setup, USA product)..." />
     <button onclick="runBrain()">Assign Task & Save Memory</button>
-    <h3>Latest Task Plan</h3>
     <pre id="output">Abhi koi command nahi di gayi.</pre>
+
     <h3>Saved Memory (Local)</h3>
     <pre id="logs">[]</pre>
   </div>
+
   <script>
     const KEY = "master_robot_logs_v1";
+
+    function loadInbox() {
+      fetch("./commands_inbox.json?t=" + Date.now())
+        .then(r => r.json())
+        .then(data => {
+          const box = document.getElementById("inbox");
+          const cmds = data.commands || [];
+          if (!cmds.length) {
+            box.textContent = "No commands in inbox.";
+            return;
+          }
+          box.innerHTML = cmds.map(c => `
+            <div class="inbox-card">
+              <span class="badge">${c.department || "general"}</span>
+              <div style="margin-top:8px;">${c.from_user}</div>
+              <div style="color:#94a3b8;font-size:12px;margin-top:6px;">
+                ID: ${c.id} · Status: ${c.status} · Approval: ${c.requires_human_approval ? "REQUIRED" : "AUTO"}
+              </div>
+            </div>
+          `).join("");
+        })
+        .catch(err => {
+          document.getElementById("inbox").textContent = "Inbox load error: " + err.message;
+        });
+    }
+
     function route(cmd) {
       const c = cmd.toLowerCase();
       if (c.includes("forex") || c.includes("ict") || c.includes("xauusd"))
         return { agent: "Forex Trading Agent", approval: "REQUIRED (No auto-trade)", task: "Analyze ICT setup & alert only" };
       if (c.includes("product") || c.includes("ebay") || c.includes("amazon"))
         return { agent: "E-commerce Agent", approval: "REQUIRED", task: "Research compliant USA/China product & profit" };
-      if (c.includes("youtube") || c.includes("cold signal") || c.includes("video"))
-        return { agent: "YouTube Agent", approval: "OPTIONAL", task: "Ideate World Mysteries script & hook" };
+      if (c.includes("youtube") || c.includes("video"))
+        return { agent: "YouTube Agent", approval: "OPTIONAL", task: "Ideate script & hook" };
       if (c.includes("agency") || c.includes("chatbot") || c.includes("client"))
-        return { agent: "AI Automation Agency", approval: "REQUIRED", task: "Draft US/UK automation offer" };
-      if (c.includes("night") || c.includes("sone") || c.includes("earn"))
-        return { agent: "Autonomous Night Worker", approval: "REQUIRED for outreach/spend", task: "Research zero-investment opportunities & report" };
+        return { agent: "AI Automation Agency", approval: "REQUIRED", task: "Draft automation offer" };
+      if (c.includes("night") || c.includes("earn"))
+        return { agent: "Autonomous Night Worker", approval: "REQUIRED for outreach/spend", task: "Research zero-investment tasks" };
       return { agent: "Master AI CEO", approval: "REQUIRED", task: "Clarify goal & break into sub-agents" };
     }
+
     function renderLogs() {
       const logs = JSON.parse(localStorage.getItem(KEY) || "[]");
       document.getElementById("logs").textContent = JSON.stringify(logs, null, 2);
     }
+
     function runBrain() {
       const cmd = document.getElementById("cmd").value.trim();
       if (!cmd) return;
-      const plan = { time: new Date().toISOString(), command: cmd, ...route(cmd), status: "Queued" };
+      const plan = { time: new Date().toISOString(), command: cmd, ...route(cmd), status: "Queued (Manual Approval)" };
       document.getElementById("output").textContent = JSON.stringify(plan, null, 2);
       const logs = JSON.parse(localStorage.getItem(KEY) || "[]");
       logs.unshift(plan);
       localStorage.setItem(KEY, JSON.stringify(logs.slice(0, 30)));
       renderLogs();
     }
+
+    loadInbox();
     renderLogs();
   </script>
 </body>
