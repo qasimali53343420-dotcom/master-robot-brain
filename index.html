@@ -20,6 +20,16 @@
 
     <h3>Commands Inbox (Repo Queue)</h3>
     <div id="inbox">Loading commands_inbox.json...</div>
+<div id="urdu-voice-box" style="margin:16px 0;padding:14px;border:1px solid #334155;border-radius:10px;background:#0f172a;color:#e2e8f0;">
+  <h3 style="margin:0 0 10px 0;">Urdu Voice Controls</h3>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <button type="button" onclick="startUrduListening()">Bol kar command dein (Mic)</button>
+    <button type="button" onclick="speakSelectedOrLatest()">Jawab Urdu mein sunayein</button>
+    <button type="button" onclick="stopUrduSpeech()">Rok dein</button>
+  </div>
+  <div id="urdu-voice-status" style="font-size:13px;opacity:0.85;">Status: Tayar</div>
+  <textarea id="urdu-voice-text" rows="3" style="width:100%;margin-top:8px;padding:8px;border-radius:6px;background:#020617;color:#f8fafc;border:1px solid #334155;" placeholder="Yahan Urdu mein boli hui command ya sunne wala text aayega..."></textarea>
+</div>
 
     <h3>Local Command Router</h3>
     <input id="cmd" placeholder="Command likhein (e.g. Forex setup, USA product)..." />
@@ -91,6 +101,9 @@
 
     loadInbox();
     renderLogs();
+
   </script>
+<script src="./urdu_voice.js"></script>
 </body>
 </html>
+
