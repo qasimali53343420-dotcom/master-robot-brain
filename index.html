@@ -95,8 +95,13 @@
       document.getElementById("output").textContent = JSON.stringify(plan, null, 2);
       const logs = JSON.parse(localStorage.getItem(KEY) || "[]");
       logs.unshift(plan);
-      localStorage.setItem(KEY, JSON.stringify(logs.slice(0, 30)));
-      renderLogs();
+   
+   localStorage.setItem(KEY, JSON.stringify(logs.slice(0, 30)));renderLogs();
+
+     if (window.urduAutoSpeakReply) {
+  window.urduAutoSpeakReply(`${plan.agent} ko task mila: ${plan.task}`);
+}
+
     }
 
     loadInbox();
