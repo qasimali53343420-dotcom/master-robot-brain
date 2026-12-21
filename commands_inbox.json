@@ -1,0 +1,12 @@
+{
+  "commands": [
+    {
+      "id": "cmd-001",
+      "from_user": "Master Robot, aaj mere liye genuine earning opportunities research karo.",
+      "department": "money_making",
+      "status": "pending_approval",
+      "requires_human_approval": true,
+      "created_at": "2026-12-21"
+    }
+  ]
+}
