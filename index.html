@@ -97,12 +97,24 @@
       logs.unshift(plan);
    
    localStorage.setItem(KEY, JSON.stringify(logs.slice(0, 30)));renderLogs();
+const urduAnswers = {
+  forex: "Forex market mein mukhtalif mulkon ki currencies kharidi aur bechi jati hain. Is mein risk management aur chart analysis bohat zaroori hai.",
+  youtube: "YouTube par kamyabi ke liye clear topic, strong hook, aur consistent uploading zaroori hoti hai.",
+  amazon: "Amazon par selling ke liye product research, supplier verification, aur fees ka hisab samajhna zaroori hai.",
+  agency: "AI automation agency mein clients ke repetitive kaam workflows aur chatbots ke zariye automate kiye jate hain."
+};
 
-     if (window.urduAutoSpeakReply) {
-  window.urduAutoSpeakReply(`${plan.agent} ko task mila: ${plan.task}`);
+const matchedKey = Object.keys(urduAnswers).find((k) => cmd.toLowerCase().includes(k));
+const urduReply = matchedKey
+  ? urduAnswers[matchedKey]
+  : `${plan.agent} ko ${plan.task} ka task assign hua hai.`;
+
+if (window.urduAutoSpeakReply) {
+  window.urduAutoSpeakReply(urduReply);
 }
-
-    }
+}
+    
+    
 
     loadInbox();
     renderLogs();
