@@ -41,7 +41,7 @@
       "side": "BUY",
       "risk_pct": 5,
       "target_pct": 25,
-      "status": "pending_paper_entry",
+      "status": "open_paper_trade"
       "notes": "Step 1 test signal - sirf Paper Trading mein check karein"
     }
   ]
