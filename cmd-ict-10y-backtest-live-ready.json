@@ -1,0 +1,86 @@
+{
+  "id": "cmd-ict-10y-backtest-live-ready",
+  "department": "ict_trading_agent",
+  "command_roman_urdu": "New York session mein ICT strategy ka pichhle 5 se 10 saal ka historical backtest karo. Live broker API integration bhi ready karo aur optional live auto-trading capability develop karo.",
+  "mode": "backtest_and_live_integration",
+  "auto_trading": false,
+  "live_trading_requested": true,
+  "live_trading_enabled": false,
+  "emergency_stop": false,
+  "broker_connected": false,
+  "broker_integration": {
+    "status": "pending",
+    "api_connection_supported": true,
+    "secure_credentials_storage": true,
+    "supported_broker_configurable": true,
+    "test_connection_before_activation": true
+  },
+  "backtest": {
+    "lookback_years_min": 5,
+    "lookback_years_max": 10,
+    "use_maximum_available_history": true,
+    "session": "New York",
+    "symbols": [
+      "EURUSD",
+      "XAUUSD",
+      "NQ"
+    ],
+    "timeframes": [
+      "1M",
+      "5M",
+      "15M",
+      "30M",
+      "1H",
+      "4H",
+      "1D",
+      "1W",
+      "1MN"
+    ],
+    "strategy": "ICT",
+    "include_spread": true,
+    "include_commission": true,
+    "include_slippage": true,
+    "include_bullish_setups": true,
+    "include_bearish_setups": true,
+    "include_out_of_sample_testing": true,
+    "status": "pending_historical_data"
+  },
+  "risk_controls": {
+    "max_risk_per_trade_pct": 1.0,
+    "reward_to_risk_ratio": 3.0,
+    "target_profit_pct": 3.0,
+    "enforce_1_to_3_rr": true,
+    "daily_loss_limit_pct": 3.0,
+    "max_open_positions": 2,
+    "stop_loss_required": true,
+    "take_profit_required": true,
+    "emergency_stop_available": true
+  },
+  "trading_modes": {
+    "analysis_mode": true,
+    "demo_auto_trading": true,
+    "live_auto_trading": "optional_user_activation"
+  },
+  "live_safety": {
+    "default_live_status": "OFF",
+    "require_explicit_user_activation": true,
+    "require_broker_connection_test": true,
+    "require_successful_demo_testing": true,
+    "require_live_approval": true,
+    "never_trade_without_stop_loss": true,
+    "stop_all_trading_on_emergency_stop": true
+  },
+  "reports": [
+    "total_trades",
+    "win_rate",
+    "profit_factor",
+    "maximum_drawdown",
+    "net_profit_after_costs",
+    "risk_reward",
+    "symbol_performance",
+    "timeframe_performance",
+    "out_of_sample_results"
+  ],
+  "approval_required": true,
+  "status": "queued"
+}
