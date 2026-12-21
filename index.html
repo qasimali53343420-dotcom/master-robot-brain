@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Robot Brain v0.1</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; padding: 16px; }
+    .card { max-width: 720px; margin: auto; background: #1e293b; padding: 16px; border-radius: 12px; }
+    textarea, input, button { width: 100%; margin-top: 8px; padding: 10px; border-radius: 8px; border: 1px solid #334155; box-sizing: border-box; }
+    textarea, input { background: #0f172a; color: #f8fafc; }
+    button { background: #22c55e; color: #052e16; font-weight: bold; cursor: pointer; }
+    pre { background: #020617; padding: 12px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Master Robot Brain (v0.1)</h2>
+    <p>Roman Urdu command dein (e.g. "Forex setup check karo", "USA products dhoondo", "Night worker"):</p>
+    <input id="cmd" placeholder="Command likhein..." />
+    <button onclick="runBrain()">Assign Task & Save Memory</button>
+    <h3>Latest Task Plan</h3>
+    <pre id="output">Abhi koi command nahi di gayi.</pre>
+    <h3>Saved Memory (Local)</h3>
+    <pre id="logs">[]</pre>
+  </div>
+  <script>
+    const KEY = "master_robot_logs_v1";
+    function route(cmd) {
+      const c = cmd.toLowerCase();
+      if (c.includes("forex") || c.includes("ict") || c.includes("xauusd"))
+        return { agent: "Forex Trading Agent", approval: "REQUIRED (No auto-trade)", task: "Analyze ICT setup & alert only" };
+      if (c.includes("product") || c.includes("ebay") || c.includes("amazon"))
+        return { agent: "E-commerce Agent", approval: "REQUIRED", task: "Research compliant USA/China product & profit" };
+      if (c.includes("youtube") || c.includes("cold signal") || c.includes("video"))
+        return { agent: "YouTube Agent", approval: "OPTIONAL", task: "Ideate World Mysteries script & hook" };
+      if (c.includes("agency") || c.includes("chatbot") || c.includes("client"))
+        return { agent: "AI Automation Agency", approval: "REQUIRED", task: "Draft US/UK automation offer" };
+      if (c.includes("night") || c.includes("sone") || c.includes("earn"))
+        return { agent: "Autonomous Night Worker", approval: "REQUIRED for outreach/spend", task: "Research zero-investment opportunities & report" };
+      return { agent: "Master AI CEO", approval: "REQUIRED", task: "Clarify goal & break into sub-agents" };
+    }
+    function renderLogs() {
+      const logs = JSON.parse(localStorage.getItem(KEY) || "[]");
+      document.getElementById("logs").textContent = JSON.stringify(logs, null, 2);
+    }
+    function runBrain() {
+      const cmd = document.getElementById("cmd").value.trim();
+      if (!cmd) return;
+      const plan = { time: new Date().toISOString(), command: cmd, ...route(cmd), status: "Queued" };
+      document.getElementById("output").textContent = JSON.stringify(plan, null, 2);
+      const logs = JSON.parse(localStorage.getItem(KEY) || "[]");
+      logs.unshift(plan);
+      localStorage.setItem(KEY, JSON.stringify(logs.slice(0, 30)));
+      renderLogs();
+    }
+    renderLogs();
+  </script>
+</body>
+</html>
