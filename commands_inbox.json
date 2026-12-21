@@ -7,6 +7,13 @@
       "status": "pending_approval",
       "requires_human_approval": true,
       "created_at": "2026-12-21"
+    },    {
+      "time": "2026-12-21T08:22:48.421Z",
+      "command": "Forex setup, USA produ",
+      "agent": "Forex Trading Agent",
+      "approval": "REQUIRED (No auto-trade)",
+      "task": "Analyze ICT setup & alert only",
+      "status": "Queued (Manual Approval)"
     }
   ]
 }
